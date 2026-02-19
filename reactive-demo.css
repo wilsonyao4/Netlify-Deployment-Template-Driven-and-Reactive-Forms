@@ -1,0 +1,63 @@
+.card {
+  background: #1e1e2f;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+  width: 100%;
+  max-width: 450px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h2 { text-align: center; color: #fff; margin-bottom: 25px; }
+
+.form-group { margin-bottom: 20px; }
+
+.input {
+  width: 100%;
+  padding: 12px 15px;
+  background: #2b2b40;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  color: white;
+  font-size: 15px;
+  box-sizing: border-box;
+  transition: 0.3s;
+}
+
+.input:focus {
+  background: #34344a;
+  border-bottom: 2px solid #bb86fc;
+  outline: none;
+}
+
+.error { color: #cf6679; font-size: 12px; margin-top: 5px; display: block; }
+
+.btn {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, #bb86fc, #7c4dff);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.btn:disabled { background: #444; cursor: not-allowed; }
+
+.success-banner {
+  background: rgba(46, 204, 113, 0.2);
+  border: 1px solid #2ecc71;
+  color: #2ecc71;
+  padding: 10px;
+  border-radius: 8px;
+  text-align: center;
+  margin-bottom: 20px;
+}

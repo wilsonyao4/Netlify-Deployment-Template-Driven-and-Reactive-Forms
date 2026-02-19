@@ -1,0 +1,66 @@
+<div class="form-container">
+  <div class="header">
+    <h2>{{ title }}</h2>
+  </div>
+
+  <form (ngSubmit)="onSubmit()" #myForm="ngForm">
+
+    <div class="form-group full-width">
+      <input class="input-box" type="text" name="username" [(ngModel)]="formData.username" placeholder="Username" required>
+    </div>
+
+    <div class="row">
+      <div class="form-group">
+        <input class="input-box" type="email" name="email" [(ngModel)]="formData.email" placeholder="Email" required email>
+      </div>
+      <div class="form-group">
+        <input class="input-box" type="password" name="password" [(ngModel)]="formData.password" placeholder="Password" required minlength="6">
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="form-group">
+        <select class="input-box" name="role" [(ngModel)]="formData.role" required>
+          <option value="" disabled selected>Select Role</option>
+          <option value="admin">Admin</option>
+          <option value="user">User</option>
+          <option value="guest">Guest</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <select class="input-box" name="status" [(ngModel)]="formData.status" required>
+          <option value="" disabled selected>Status</option>
+          <option value="Permanent">Permanent</option>
+          <option value="Probationary">Probationary</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group radio-group">
+      <label>Gender:</label>
+      <label class="radio-label">
+        <input type="radio" name="gender" value="Male" [(ngModel)]="formData.gender" required> Male
+      </label>
+      <label class="radio-label">
+        <input type="radio" name="gender" value="Female" [(ngModel)]="formData.gender" required> Female
+      </label>
+    </div>
+
+    <div class="form-group full-width">
+      <textarea class="input-box textarea-compact" name="comments" [(ngModel)]="formData.comments" placeholder="Comments..." rows="1"></textarea>
+    </div>
+
+    <div class="footer-row">
+      <label class="checkbox-container">
+        <input type="checkbox" name="terms" [(ngModel)]="formData.terms" required>
+        <span>Accept Terms</span>
+      </label>
+
+      <div class="button-group">
+        <button type="button" class="btn btn-reset" (click)="onReset(myForm)">Reset</button>
+        <button type="submit" class="btn btn-submit" [disabled]="!myForm.valid">Submit</button>
+      </div>
+    </div>
+
+  </form>
+</div>

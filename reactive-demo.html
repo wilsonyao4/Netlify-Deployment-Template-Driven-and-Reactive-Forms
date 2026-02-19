@@ -1,0 +1,59 @@
+<div class="card">
+  <h2>Reactive Form</h2>
+
+  @if (successMessage) {
+  <div class="success-banner">
+    ✅ {{ successMessage }}
+  </div>
+}
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+    <div class="form-group">
+      <input
+        class="input"
+        type="text"
+        placeholder="Username"
+        formControlName="username" />
+
+      @if (isInvalid('username')) {
+        <small class="error">Username: 4-12 chars (letters/numbers/_)</small>
+      }
+    </div>
+
+    <div class="form-group">
+      <input
+        class="input"
+        type="email"
+        placeholder="Email"
+        formControlName="email" />
+
+      @if (isInvalid('email')) {
+        <small class="error">Enter a valid email</small>
+      }
+    </div>
+
+    <div class="form-group">
+      <input
+        class="input"
+        type="password"
+        placeholder="Password"
+        formControlName="password" />
+
+      @if (isInvalid('password')) {
+        <small class="error">Password: 8+ with upper, lower, number</small>
+      }
+    </div>
+
+    <div class="form-group">
+      <select class="input" formControlName="role">
+        @for (r of roles; track r) {
+          <option [value]="r">{{ r }}</option>
+        }
+      </select>
+    </div>
+
+    <button class="btn" type="submit" [disabled]="form.invalid">Submit</button>
+
+  </form>
+</div>

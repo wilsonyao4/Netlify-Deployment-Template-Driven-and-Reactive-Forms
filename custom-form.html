@@ -1,0 +1,58 @@
+<div class="card">
+  <h2>Custom Form</h2>
+
+  @if (successMessage) {
+    <div class="success-banner">✅ {{ successMessage }}</div>
+  }
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+    <div class="row">
+      <div class="form-group">
+        <label>Full Name</label>
+        <input class="input" type="text" formControlName="fullName" placeholder="John Doe">
+        @if (isInvalid('fullName')) { <small class="error">Name required (3+ chars)</small> }
+      </div>
+      <div class="form-group">
+        <label>Gamertag (IGN)</label>
+        <input class="input" type="text" formControlName="gamertag" placeholder="ProPlayer123">
+        @if (isInvalid('gamertag')) { <small class="error">No spaces allowed</small> }
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Email Address</label>
+      <input class="input" type="email" formControlName="email" placeholder="email@example.com">
+      @if (isInvalid('email')) { <small class="error">Enter a valid email</small> }
+    </div>
+
+    <div class="form-group">
+      <label>Select Game</label>
+      <select class="input" formControlName="game">
+        <option value="" disabled selected>Choose a game...</option>
+        @for (g of games; track g) { <option [value]="g">{{ g }}</option> }
+      </select>
+      @if (isInvalid('game')) { <small class="error">Please select a game</small> }
+    </div>
+
+    <div class="form-group radio-group">
+      <label>Mode:</label>
+      <label class="radio-label">
+        <input type="radio" value="Solo" formControlName="type"> Solo
+      </label>
+      <label class="radio-label">
+        <input type="radio" value="Team" formControlName="type"> Team
+      </label>
+    </div>
+
+    @if (form.get('type')?.value === 'Team') {
+      <div class="form-group">
+        <label>Team Name</label>
+        <input class="input" type="text" formControlName="teamName" placeholder="Enter Team Name">
+        @if (isInvalid('teamName')) { <small class="error">Team Name is required</small> }
+      </div>
+    }
+
+    <button class="btn" type="submit" [disabled]="form.invalid">Register Now</button>
+  </form>
+</div>

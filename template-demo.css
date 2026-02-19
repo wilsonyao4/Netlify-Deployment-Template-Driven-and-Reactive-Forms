@@ -1,0 +1,126 @@
+/* Compact Card */
+.form-container {
+  background: #1e1e2f;
+  padding: 25px 30px; /* Reduced padding */
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  width: 100%;
+  max-width: 500px; /* Slightly wider to fit side-by-side inputs */
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-sizing: border-box;
+}
+
+.header h2 {
+  margin: 0 0 15px 0; /* Tight header spacing */
+  text-align: center;
+  font-size: 22px;
+  color: #fff;
+}
+
+/* Form Layout */
+.form-group {
+  margin-bottom: 12px; /* Reduced gap between inputs */
+}
+
+.row {
+  display: flex;
+  gap: 10px;
+}
+
+.row .form-group {
+  flex: 1;
+}
+
+/* Inputs */
+.input-box {
+  width: 100%;
+  padding: 10px; /* Smaller padding inside inputs */
+  background: #2b2b40;
+  border: 1px solid #3e3e55;
+  border-radius: 6px;
+  color: white;
+  font-size: 14px;
+  box-sizing: border-box;
+  transition: 0.3s;
+}
+
+.input-box:focus {
+  background: #34344a;
+  border-color: #bb86fc;
+  outline: none;
+}
+
+textarea.input-box {
+  resize: none;
+  height: 40px; /* Force single line height */
+}
+
+/* Radio Group */
+.radio-group {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-size: 14px;
+  color: #aaa;
+  margin-bottom: 10px;
+}
+
+.radio-label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  color: #e0e0e0;
+}
+
+/* Footer (Terms + Buttons) */
+.footer-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.checkbox-container {
+  font-size: 13px;
+  color: #aaa;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.button-group {
+  display: flex;
+  gap: 10px;
+}
+
+.btn {
+  padding: 8px 16px; /* Smaller buttons */
+  border-radius: 6px;
+  border: none;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btn-submit {
+  background: linear-gradient(135deg, #bb86fc, #7c4dff);
+  color: white;
+}
+
+.btn-submit:disabled {
+  background: #444;
+  cursor: not-allowed;
+}
+
+.btn-reset {
+  background: transparent;
+  color: #aaa;
+  border: 1px solid #555;
+}
+
+.btn-reset:hover {
+  color: #fff;
+  border-color: #fff;
+}
